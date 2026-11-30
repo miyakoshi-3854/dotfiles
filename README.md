@@ -78,6 +78,7 @@ Installed as Homebrew casks. All apps update themselves, so `brew upgrade` skips
 |-----|-------------|
 | [Cursor](https://cursor.com) | AI code editor |
 | [Ghostty](https://ghostty.org) | Terminal emulator (One Hunter Material colors, matching Cursor's terminal) |
+| [Google Chrome](https://www.google.com/chrome/) | Web browser |
 | [Karabiner-Elements](https://karabiner-elements.pqrs.org) | Keyboard remapper (Caps Lock → F18 for input source toggle, left Control + IJKL → arrow keys) |
 | [Zed](https://zed.dev) | Code editor |
 | [Zen](https://zen-browser.app) | Web browser |
