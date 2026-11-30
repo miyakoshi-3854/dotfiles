@@ -1,18 +1,27 @@
 tap "d-kuro/tap"
 
+# Git / GitHub
 brew "git"
-brew "mise"
-brew "starship"
 brew "gh"
 brew "ghq"
 brew "d-kuro/tap/gwq", trusted: true
+
+# Shell
+brew "mise"
+brew "starship"
 brew "fzf"
 brew "tree"
+
+# Code search / lint
 brew "ast-grep"
 brew "actionlint"
 brew "shellcheck"
-brew "poppler"
+
+# Media / documents
 brew "ffmpeg"
+brew "poppler"
+
+# Cloud / database
 brew "awscli"
 brew "libpq" # keg-only: psql is put on PATH by mise's [env] _.path
 
@@ -25,13 +34,15 @@ if OS.mac?
   brew "docker"
   brew "docker-compose" # needs "cliPluginsExtraDirs" in ~/.docker/config.json
 
+  # AWS CLI plugin for `aws ssm start-session` (a cask, so macOS only)
+  cask "session-manager-plugin"
+
   # GUI apps (casks are not available on Linux)
   # All apps update themselves, so `brew upgrade` skips them.
-  cask "session-manager-plugin"
   cask "cursor"
+  cask "zed"
   cask "ghostty"
   cask "google-chrome"
-  cask "karabiner-elements" # its pkg installer asks for the sudo password
-  cask "zed"
   cask "zen"
+  cask "karabiner-elements" # its pkg installer asks for the sudo password
 end
