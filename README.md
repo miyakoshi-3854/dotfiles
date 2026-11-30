@@ -59,16 +59,29 @@ This single command will:
 | Tool | Description |
 |------|-------------|
 | [git](https://git-scm.com) | Version control |
-| [mise](https://mise.jdx.dev) | Language runtime manager |
-| [starship](https://starship.rs) | Shell prompt |
 | [gh](https://cli.github.com) | GitHub CLI |
 | [ghq](https://github.com/x-motemen/ghq) | Git repository manager |
 | [gwq](https://github.com/d-kuro/gwq) | Git worktree manager |
+| [mise](https://mise.jdx.dev) | Language runtime manager |
+| [starship](https://starship.rs) | Shell prompt |
 | [fzf](https://github.com/junegunn/fzf) | Fuzzy finder |
 | [tree](https://oldmanprogrammer.net/source.php?dir=projects/tree) | Directory listing |
 | [ast-grep](https://ast-grep.github.io) | Structural code search and rewrite |
 | [actionlint](https://github.com/rhysd/actionlint) | GitHub Actions workflow linter |
 | [shellcheck](https://www.shellcheck.net) | Shell script linter |
+| [ffmpeg](https://ffmpeg.org) | Audio / video converter |
+| [poppler](https://poppler.freedesktop.org) | PDF utilities (`pdftotext`, `pdftoppm`, etc.) |
+| [awscli](https://aws.amazon.com/cli/) | AWS CLI |
+| [libpq](https://www.postgresql.org/docs/current/libpq.html) | PostgreSQL client (`psql`) |
+
+macOS only:
+
+| Tool | Description |
+|------|-------------|
+| [colima](https://github.com/abiosoft/colima) | VM that runs Docker on macOS (on Linux, Docker Engine is installed natively) |
+| [docker](https://www.docker.com) | Docker CLI |
+| [docker-compose](https://docs.docker.com/compose/) | Docker Compose CLI plugin |
+| [session-manager-plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html) | AWS CLI plugin for `aws ssm start-session` |
 
 ### GUI apps (Brewfile, macOS only)
 
@@ -77,20 +90,22 @@ Installed as Homebrew casks. All apps update themselves, so `brew upgrade` skips
 | App | Description |
 |-----|-------------|
 | [Cursor](https://cursor.com) | AI code editor |
+| [Zed](https://zed.dev) | Code editor |
 | [Ghostty](https://ghostty.org) | Terminal emulator (One Hunter Material colors, matching Cursor's terminal) |
 | [Google Chrome](https://www.google.com/chrome/) | Web browser |
-| [Karabiner-Elements](https://karabiner-elements.pqrs.org) | Keyboard remapper (Caps Lock → F18 for input source toggle, left Control + IJKL → arrow keys) |
-| [Zed](https://zed.dev) | Code editor |
 | [Zen](https://zen-browser.app) | Web browser |
+| [Karabiner-Elements](https://karabiner-elements.pqrs.org) | Keyboard remapper (Caps Lock → F18 for input source toggle, left Control + IJKL → arrow keys) |
 
 ### Languages (mise)
 
 | Tool | Version |
 |------|---------|
 | [Node.js](https://nodejs.org) | LTS |
+| [agent-browser](https://www.npmjs.com/package/agent-browser) | latest |
 | [TypeScript](https://www.typescriptlang.org) | latest |
 | [pnpm](https://pnpm.io) | latest |
 | [Python](https://www.python.org) | latest |
+| [Terraform](https://www.terraform.io) | 1.16.6 (a project's `.terraform-version` takes precedence) |
 | [uv](https://docs.astral.sh/uv/) | latest |
 
 C compilers (`gcc`, `make`) come from `build-essential` in `apt.txt` on Linux, and from Xcode Command Line Tools on macOS.

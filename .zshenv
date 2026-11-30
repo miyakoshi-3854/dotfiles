@@ -1,5 +1,5 @@
-# CLI tools (mise, starship, gh, ghq, gwq, fzf) are installed by Homebrew.
-# The brew prefix differs per platform: Apple Silicon, Intel macOS, Linux.
+# CLI tools are installed by Homebrew, whose prefix differs per platform:
+# Apple Silicon, Intel macOS, Linux.
 for brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
   if [ -x "$brew" ]; then
     eval "$("$brew" shellenv)"
