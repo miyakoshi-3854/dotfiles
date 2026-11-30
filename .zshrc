@@ -1,7 +1,7 @@
 # enable completion system (defines compdef, used by the completions below)
 autoload -Uz compinit && compinit
 
-# apply tools
+# tool integrations (prompt, runtimes, completions, fzf key bindings)
 eval "$(starship init zsh)"
 eval "$(mise activate zsh)"
 eval "$(mise completion zsh)"
@@ -16,7 +16,7 @@ function _select_repo() {
     --preview-window=right:50%
 }
 
-# get repo list
+# r: cd into a repo picked with fzf
 function ghq-fzf() {
   local repo=$(_select_repo "$1")
   if [ -n "$repo" ]; then
@@ -25,7 +25,7 @@ function ghq-fzf() {
 }
 alias r=ghq-fzf
 
-# remove a repo by name or select one with fzf
+# rrm: remove a repo by name, or pick one with fzf
 function ghq-rm-fzf() {
   if (( $# > 0 )); then
     command ghq rm "$@"
@@ -39,7 +39,7 @@ function ghq-rm-fzf() {
 }
 alias rrm=ghq-rm-fzf
 
-# create branch
+# wn: pick a repo, then create a worktree for a new branch and open a shell in it
 function gwq-fzf() {
   local repo=$(_select_repo "$1")
   if [ -z "$repo" ]; then return; fi
@@ -83,17 +83,10 @@ function gwq-fzf() {
 }
 alias wn=gwq-fzf
 
-# remove branch
+# worktree: remove it together with its branch / prune stale entries
 alias wr="gwq remove -b"
-
-# prune directory
 alias wp="gwq prune"
 
-# git shortcut
 alias g="git"
-
-# mise shortcut
 alias mr="mise run"
-
-# open cursor
 alias c="cursor ."
