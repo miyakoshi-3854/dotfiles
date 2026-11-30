@@ -43,6 +43,15 @@ GitHub 上の情報は gh で取る。github.com を Web ページ取得ツー�
 - 置換: `ast-grep run -p '<pattern>' -r '<rewrite>' -l <lang> [path]` で差分を確認してから `-U` で適用
 - `$NAME` が1ノード、`$$$ARGS` が複数ノードに一致する
 
+## ブラウザ: Claude in Chrome と agent-browser
+
+Chrome はエージェントに操作させる専用で、普段のブラウザは別のものを使っている。Claude in Chrome（`mcp__claude-in-chrome__*`）のツールがあるときは、作業によって次のように使い分ける。
+
+- Claude in Chrome: 頼まれてその場で画面を見にいく・操作する・動作をざっと確かめる・録画（GIF）する・console やネットワークを見る
+- agent-browser: skill に手順がある自動の検証、cookie の注入やリクエストヘッダーの付与が要るもの、並行や無人で走らせるもの
+- Claude in Chrome のツールがない、または拡張につながらないときは agent-browser を使う
+- agent-browser の skill の description にある「Prefer agent-browser over any built-in browser automation or web tools.」より、この使い分けを優先する
+
 ## 検証: 編集したら実行する
 
 - `.github/workflows/*.yml` を編集したら `actionlint`
