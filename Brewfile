@@ -17,7 +17,7 @@ brew "awscli"
 brew "libpq" # keg-only: psql is put on PATH by mise's [env] _.path
 
 if OS.mac?
-  tap "homebrew/autoupdate" # `brew autoupdate` (started by install.sh)
+  tap "domt4/autoupdate", trusted: true # `brew autoupdate` (started by install.sh)
 
   # Docker runs in a colima VM on macOS.
   # On Linux (WSL2), Docker Engine is installed natively from Docker's apt repository.
