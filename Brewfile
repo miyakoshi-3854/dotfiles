@@ -1,16 +1,16 @@
 tap "d-kuro/tap"
 
+# Shell
+brew "starship"
+brew "mise"
+brew "fzf"
+brew "tree"
+
 # Git / GitHub
 brew "git"
 brew "gh"
 brew "ghq"
 brew "d-kuro/tap/gwq", trusted: true
-
-# Shell
-brew "mise"
-brew "starship"
-brew "fzf"
-brew "tree"
 
 # Code search / lint
 brew "ast-grep"
@@ -39,9 +39,9 @@ if OS.mac?
 
   # GUI apps (casks are not available on Linux)
   # All apps update themselves, so `brew upgrade` skips them.
+  cask "ghostty"
   cask "cursor"
   cask "zed"
-  cask "ghostty"
   cask "google-chrome"
   cask "zen"
   cask "karabiner-elements" # its pkg installer asks for the sudo password

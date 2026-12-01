@@ -115,15 +115,15 @@ link() {
   echo "linked: $dest"
 }
 
-link .zshenv
-link .zshrc
-link .config/git/config
-link .config/gh/config.yml
-link .config/mise/config.toml
-link .config/gwq/config.toml
-link .config/starship/config.toml
 link .config/ghostty/config
 link .config/ghostty/themes/OneHunter-Material
+link .zshenv
+link .zshrc
+link .config/starship/config.toml
+link .config/mise/config.toml
+link .config/git/config
+link .config/gh/config.yml
+link .config/gwq/config.toml
 # Karabiner rewrites karabiner.json by replacing the file, which would turn a
 # file symlink into a regular file. Link the whole directory instead.
 link .config/karabiner

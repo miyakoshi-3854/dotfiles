@@ -58,14 +58,14 @@ This single command will:
 
 | Tool | Description |
 |------|-------------|
+| [starship](https://starship.rs) | Shell prompt |
+| [mise](https://mise.jdx.dev) | Language runtime manager |
+| [fzf](https://github.com/junegunn/fzf) | Fuzzy finder |
+| [tree](https://oldmanprogrammer.net/source.php?dir=projects/tree) | Directory listing |
 | [git](https://git-scm.com) | Version control |
 | [gh](https://cli.github.com) | GitHub CLI |
 | [ghq](https://github.com/x-motemen/ghq) | Git repository manager |
 | [gwq](https://github.com/d-kuro/gwq) | Git worktree manager |
-| [mise](https://mise.jdx.dev) | Language runtime manager |
-| [starship](https://starship.rs) | Shell prompt |
-| [fzf](https://github.com/junegunn/fzf) | Fuzzy finder |
-| [tree](https://oldmanprogrammer.net/source.php?dir=projects/tree) | Directory listing |
 | [ast-grep](https://ast-grep.github.io) | Structural code search and rewrite |
 | [actionlint](https://github.com/rhysd/actionlint) | GitHub Actions workflow linter |
 | [shellcheck](https://www.shellcheck.net) | Shell script linter |
@@ -89,9 +89,9 @@ Installed as Homebrew casks. All apps update themselves, so `brew upgrade` skips
 
 | App | Description |
 |-----|-------------|
+| [Ghostty](https://ghostty.org) | Terminal emulator (One Hunter Material colors, matching Cursor's terminal) |
 | [Cursor](https://cursor.com) | AI code editor |
 | [Zed](https://zed.dev) | Code editor |
-| [Ghostty](https://ghostty.org) | Terminal emulator (One Hunter Material colors, matching Cursor's terminal) |
 | [Google Chrome](https://www.google.com/chrome/) | Web browser |
 | [Zen](https://zen-browser.app) | Web browser |
 | [Karabiner-Elements](https://karabiner-elements.pqrs.org) | Keyboard remapper (Caps Lock → F18 for input source toggle, left Control + IJKL → arrow keys) |
