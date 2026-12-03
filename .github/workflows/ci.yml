@@ -58,12 +58,6 @@ jobs:
           mkdir -p ~/.config/git
           printf '[user]\n    name = CI\n    email = ci@example.com\n' >~/.config/git/config.local
 
-      # The runner image has Chrome installed outside Homebrew, and the cask
-      # refuses to overwrite it.
-      - name: Remove apps preinstalled on the runner
-        if: runner.os == 'macOS'
-        run: sudo rm -rf "/Applications/Google Chrome.app"
-
       # Run it the way the README does: `curl ... | bash` reads the script from stdin.
       - name: First run
         run: bash <"$DOTFILE_DIR/install.sh"
@@ -74,8 +68,10 @@ jobs:
       - name: Check that the second run changed nothing
         run: |
           status=0
+          # brew bundle colors its output even without a tty, so strip the color codes first.
           # "Installing apt packages..." is printed on every run; apt-get skips what is installed.
-          if grep -E '^(backup: |Installing )' "$RUNNER_TEMP/second-run.log" | grep -v '^Installing apt packages'; then
+          if sed -E $'s/\x1b\\[[0-9;]*m//g' "$RUNNER_TEMP/second-run.log" |
+            grep -E '^(backup: |Installing )' | grep -v '^Installing apt packages'; then
             echo "::error::The second run backed up or installed something again."
             status=1
           fi
