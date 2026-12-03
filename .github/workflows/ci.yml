@@ -59,10 +59,16 @@ jobs:
           printf '[user]\n    name = CI\n    email = ci@example.com\n' >~/.config/git/config.local
 
       # Run it the way the README does: `curl ... | bash` reads the script from stdin.
+      # mise calls the GitHub API to resolve tools; without a token the runner's
+      # shared IP hits the anonymous rate limit (403).
       - name: First run
+        env:
+          MISE_GITHUB_TOKEN: ${{ github.token }}
         run: bash <"$DOTFILE_DIR/install.sh"
 
       - name: Second run
+        env:
+          MISE_GITHUB_TOKEN: ${{ github.token }}
         run: bash <"$DOTFILE_DIR/install.sh" 2>&1 | tee "$RUNNER_TEMP/second-run.log"
 
       - name: Check that the second run changed nothing
