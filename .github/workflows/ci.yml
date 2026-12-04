@@ -58,6 +58,15 @@ jobs:
           mkdir -p ~/.config/git
           printf '[user]\n    name = CI\n    email = ci@example.com\n' >~/.config/git/config.local
 
+      # The runner image ships Homebrew with formulae as of the image build, and
+      # disables auto-update (HOMEBREW_NO_AUTO_UPDATE). A new machine installs
+      # Homebrew fresh, so update it to install the same versions.
+      - name: Update Homebrew preinstalled on the runner
+        run: |
+          for brew in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+            if [ -x "$brew" ]; then "$brew" update; fi
+          done
+
       # Run it the way the README does: `curl ... | bash` reads the script from stdin.
       # mise calls the GitHub API to resolve tools; without a token the runner's
       # shared IP hits the anonymous rate limit (403).
