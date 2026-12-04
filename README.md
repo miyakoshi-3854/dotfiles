@@ -122,6 +122,7 @@ C compilers (`gcc`, `make`) come from `build-essential` in `apt.txt` on Linux, a
 - Install: runs `install.sh` on macOS and Ubuntu (standing in for WSL2), then runs it again and fails if the second run backs up files, installs anything again, or changes files in this repo
 
 Renovate (`renovate.json`) opens PRs on Monday mornings for mise tools and GitHub Actions, with non-major updates grouped into one PR each.
+Non-major PRs are merged by Renovate once every CI check passes (`platformAutomerge` is off: this repo has no branch protection, and GitHub's native auto-merge could merge before CI finishes). Major updates are merged by hand.
 
 ## Notes
 
