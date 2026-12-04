@@ -3,18 +3,26 @@
   "extends": ["config:recommended"],
   "timezone": "Asia/Tokyo",
   "schedule": ["before 9am on monday"],
+  "platformAutomerge": false,
+  "vulnerabilityAlerts": {
+    "labels": ["security"],
+    "automerge": true
+  },
+  "osvVulnerabilityAlerts": true,
   "packageRules": [
     {
-      "description": "One PR for non-major updates of mise tools",
+      "description": "One PR for non-major updates of mise tools, merged once CI passes",
       "matchManagers": ["mise"],
       "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "mise tools (non-major)"
+      "groupName": "mise tools (non-major)",
+      "automerge": true
     },
     {
-      "description": "One PR for non-major updates of GitHub Actions",
+      "description": "One PR for non-major updates of GitHub Actions, merged once CI passes",
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
-      "groupName": "GitHub Actions (non-major)"
+      "groupName": "GitHub Actions (non-major)",
+      "automerge": true
     }
   ]
 }
