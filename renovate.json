@@ -4,6 +4,11 @@
   "timezone": "Asia/Tokyo",
   "schedule": ["before 9am on monday"],
   "platformAutomerge": false,
+  "vulnerabilityAlerts": {
+    "labels": ["security"],
+    "automerge": true
+  },
+  "osvVulnerabilityAlerts": true,
   "packageRules": [
     {
       "description": "One PR for non-major updates of mise tools, merged once CI passes",

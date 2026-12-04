@@ -123,6 +123,7 @@ C compilers (`gcc`, `make`) come from `build-essential` in `apt.txt` on Linux, a
 
 Renovate (`renovate.json`) opens PRs on Monday mornings for mise tools and GitHub Actions, with non-major updates grouped into one PR each.
 Non-major PRs are merged by Renovate once every CI check passes (`platformAutomerge` is off: this repo has no branch protection, and GitHub's native auto-merge could merge before CI finishes). Major updates are merged by hand.
+Vulnerability fixes skip the schedule and are merged once CI passes, whatever the update type: GitHub's Dependabot alerts cover GitHub Actions, and OSV covers the `npm:` tools in mise. Node.js, Python, pnpm, uv and Terraform are not in either database, so they get fixes through the weekly updates.
 
 ## Notes
 
