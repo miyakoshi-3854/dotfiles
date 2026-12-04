@@ -102,15 +102,15 @@ Installed as Homebrew casks. All apps update themselves, so `brew upgrade` skips
 
 Versions are pinned in `.config/mise/config.toml` and updated by [Renovate](https://docs.renovatebot.com) (Node.js stays on LTS releases).
 
-| Tool | Note |
-|------|------|
-| [Node.js](https://nodejs.org) | LTS |
-| [agent-browser](https://www.npmjs.com/package/agent-browser) | |
-| [TypeScript](https://www.typescriptlang.org) | |
-| [pnpm](https://pnpm.io) | |
-| [Python](https://www.python.org) | |
-| [Terraform](https://www.terraform.io) | A project's `.terraform-version` takes precedence |
-| [uv](https://docs.astral.sh/uv/) | |
+| Tool | Description |
+|------|-------------|
+| [Node.js](https://nodejs.org) | JavaScript runtime |
+| [agent-browser](https://www.npmjs.com/package/agent-browser) | Browser automation CLI for AI agents |
+| [TypeScript](https://www.typescriptlang.org) | TypeScript compiler |
+| [pnpm](https://pnpm.io) | Node.js package manager |
+| [Python](https://www.python.org) | Python runtime |
+| [Terraform](https://www.terraform.io) | Infrastructure as code (a project's `.terraform-version` takes precedence) |
+| [uv](https://docs.astral.sh/uv/) | Python package and project manager |
 
 C compilers (`gcc`, `make`) come from `build-essential` in `apt.txt` on Linux, and from Xcode Command Line Tools on macOS.
 
