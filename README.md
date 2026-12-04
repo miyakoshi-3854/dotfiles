@@ -127,6 +127,7 @@ Vulnerability fixes skip the schedule and are merged once CI passes, whatever th
 
 ## Notes
 
+- Once a day, the first new shell pulls this repo in the background (`git pull --ff-only`) and runs `mise install`, so the updates Renovate merges reach this machine. It does nothing when the repo is not on `main` or has local changes. If it fails, the next shell prints one line; the last run's output is in `~/.local/state/dotfiles/update.log`. To run it again right away, delete `~/.local/state/dotfiles/last-run` and open a new shell.
 - `.claude/CLAUDE.md` is linked to `~/.claude/CLAUDE.md` (user-level instructions for Claude Code): it tells Claude to use the tools installed here (ghq, gwq, gh, ast-grep, etc.).
 - `.codex/AGENTS.md` is a symlink to `.claude/CLAUDE.md` and is linked to `~/.codex/AGENTS.md`, so Codex CLI gets the same instructions. Edit `.claude/CLAUDE.md`.
 - `wn` (`gwq-fzf`) creates a new worktree and automatically copies all `.env*` files (e.g. `.env`, `.env.local`; `*.example` and `node_modules` are skipped) from the original worktree into it. Be aware that this includes any secrets stored in those files.

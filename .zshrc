@@ -91,3 +91,35 @@ alias g="git"
 alias mr="mise run"
 alias c="cursor ."
 alias z="zed ."
+
+# dotfiles auto-update: once a day, pull what Renovate merged and install the
+# pinned mise tools, in the background. Only fast-forwards main when there are
+# no local changes; a failure is reported once at the next shell start.
+function _dotfiles_autoupdate() {
+  local dir=$1
+  local state=${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles
+  local log=$state/update.log
+
+  if [[ -s $state/failed ]]; then
+    print -u2 "dotfiles: auto-update failed at $(<$state/failed) (see $log)"
+    rm -f $state/failed
+  fi
+
+  # Skip if it ran in the last 24 hours (N: no error when the file is missing).
+  local -a recent=($state/last-run(Nmh-24))
+  (( $#recent )) && return
+  mkdir -p $state && touch $state/last-run
+
+  (
+    [[ $(git -C $dir symbolic-ref --short -q HEAD) == main ]] || exit 0
+    [[ -z $(git -C $dir status --porcelain) ]] || exit 0
+    if ! GIT_TERMINAL_PROMPT=0 git -C $dir pull -q --ff-only; then
+      print "git pull" >$state/failed
+      exit 1
+    fi
+    # From $HOME, so that only the global config is installed, not the current project's.
+    cd ~ && mise install -q || print "mise install" >$state/failed
+  ) </dev/null >$log 2>&1 &!
+}
+# The repo is where ~/.zshrc links to.
+_dotfiles_autoupdate ${${(%):-%x}:A:h}
