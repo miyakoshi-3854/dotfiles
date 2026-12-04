@@ -80,7 +80,7 @@ macOS only:
 
 | Tool | Description |
 |------|-------------|
-| [colima](https://github.com/abiosoft/colima) | VM that runs Docker on macOS (on Linux, Docker Engine is installed natively) |
+| [colima](https://github.com/abiosoft/colima) | VM that runs Docker on macOS (on Linux, install Docker Engine by hand: see Notes) |
 | [docker](https://www.docker.com) | Docker CLI |
 | [docker-compose](https://docs.docker.com/compose/) | Docker Compose CLI plugin |
 | [session-manager-plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html) | AWS CLI plugin for `aws ssm start-session` |
