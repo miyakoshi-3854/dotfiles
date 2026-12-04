@@ -39,7 +39,7 @@ function ghq-rm-fzf() {
 }
 alias rrm=ghq-rm-fzf
 
-# wn: pick a repo, then create a worktree for a new branch and open a shell in it
+# wn: pick a repo, create a worktree for a new branch, copy .env files into it, and cd there
 function gwq-fzf() {
   local repo=$(_select_repo "$1")
   if [ -z "$repo" ]; then return; fi
@@ -47,6 +47,7 @@ function gwq-fzf() {
   local repo_path=$(ghq root)/$repo
   cd "$repo_path"
 
+  local branch
   echo -n "New branch name: "
   read -r branch
   if [ -z "$branch" ]; then
@@ -54,7 +55,9 @@ function gwq-fzf() {
     return
   fi
 
-  if ! gwq add -b "$branch" -s; then
+  # No -s: with cd.launch_shell = true it opens a subshell, and the .env files
+  # would be copied only after leaving it. cd at the end instead.
+  if ! gwq add -b "$branch"; then
     echo "Failed to create branch"
     return
   fi
@@ -68,7 +71,7 @@ function gwq-fzf() {
   fi
 
   # Copy all .env* files (e.g. .env, .env.local) from the original worktree
-  local copied=0
+  local copied=0 env_file
   while IFS= read -r env_file; do
     local relative="${env_file#${repo_path}/}"
     local dest="${new_path}/${relative}"
@@ -80,6 +83,8 @@ function gwq-fzf() {
   if [ "$copied" -gt 0 ]; then
     echo "Copied ${copied} .env file(s)"
   fi
+
+  cd "$new_path"
 }
 alias wn=gwq-fzf
 
