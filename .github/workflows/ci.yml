@@ -1,9 +1,15 @@
 name: CI
 
+# Docs-only changes do not affect install.sh or the lints, so they skip CI.
+# Any other file in the change (even a comment in Brewfile) still runs it.
 on:
   push:
     branches: [main]
+    paths-ignore: &docs
+      - "**.md"
+      - LICENSE
   pull_request:
+    paths-ignore: *docs
   # Weekly, to catch breakage from outside this repo (Homebrew, official installers).
   schedule:
     - cron: "0 0 * * 1" # Monday 09:00 JST
