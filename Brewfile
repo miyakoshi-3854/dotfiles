@@ -29,7 +29,8 @@ if OS.mac?
   tap "domt4/autoupdate", trusted: true # `brew autoupdate` (started by install.sh)
 
   # Docker runs in a colima VM on macOS.
-  # On Linux (WSL2), Docker Engine is installed natively from Docker's apt repository.
+  # On Linux (WSL2), install Docker Engine by hand from Docker's apt repository
+  # (install.sh does not); Homebrew's docker would shadow it on PATH.
   brew "colima", restart_service: :changed
   brew "docker"
   brew "docker-compose" # needs "cliPluginsExtraDirs" in ~/.docker/config.json

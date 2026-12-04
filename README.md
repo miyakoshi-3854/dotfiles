@@ -80,7 +80,7 @@ macOS only:
 
 | Tool | Description |
 |------|-------------|
-| [colima](https://github.com/abiosoft/colima) | VM that runs Docker on macOS (on Linux, Docker Engine is installed natively) |
+| [colima](https://github.com/abiosoft/colima) | VM that runs Docker on macOS (on Linux, install Docker Engine by hand: see Notes) |
 | [docker](https://www.docker.com) | Docker CLI |
 | [docker-compose](https://docs.docker.com/compose/) | Docker Compose CLI plugin |
 | [session-manager-plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html) | AWS CLI plugin for `aws ssm start-session` |
@@ -102,15 +102,15 @@ Installed as Homebrew casks. All apps update themselves, so `brew upgrade` skips
 
 Versions are pinned in `.config/mise/config.toml` and updated by [Renovate](https://docs.renovatebot.com) (Node.js stays on LTS releases).
 
-| Tool | Note |
-|------|------|
-| [Node.js](https://nodejs.org) | LTS |
-| [agent-browser](https://www.npmjs.com/package/agent-browser) | |
-| [TypeScript](https://www.typescriptlang.org) | |
-| [pnpm](https://pnpm.io) | |
-| [Python](https://www.python.org) | |
-| [Terraform](https://www.terraform.io) | A project's `.terraform-version` takes precedence |
-| [uv](https://docs.astral.sh/uv/) | |
+| Tool | Description |
+|------|-------------|
+| [Node.js](https://nodejs.org) | JavaScript runtime |
+| [agent-browser](https://www.npmjs.com/package/agent-browser) | Browser automation CLI for AI agents |
+| [TypeScript](https://www.typescriptlang.org) | TypeScript compiler |
+| [pnpm](https://pnpm.io) | Node.js package manager |
+| [Python](https://www.python.org) | Python runtime |
+| [Terraform](https://www.terraform.io) | Infrastructure as code (a project's `.terraform-version` takes precedence) |
+| [uv](https://docs.astral.sh/uv/) | Python package and project manager |
 
 C compilers (`gcc`, `make`) come from `build-essential` in `apt.txt` on Linux, and from Xcode Command Line Tools on macOS.
 
@@ -128,6 +128,7 @@ Vulnerability fixes skip the schedule and are merged once CI passes, whatever th
 ## Notes
 
 - Once a day, the first new shell pulls this repo in the background (`git pull --ff-only`) and runs `mise install`, so the updates Renovate merges reach this machine. It does nothing when the repo is not on `main` or has local changes. If it fails, the next shell prints one line; the last run's output is in `~/.local/state/dotfiles/update.log`. To run it again right away, delete `~/.local/state/dotfiles/last-run` and open a new shell.
+- On Linux (WSL2), `install.sh` does not install Docker Engine or session-manager-plugin: install them by hand when needed, Docker Engine from [Docker's apt repository](https://docs.docker.com/engine/install/ubuntu/) and session-manager-plugin from [AWS's `.deb`](https://docs.aws.amazon.com/systems-manager/latest/userguide/install-plugin-debian-and-ubuntu.html). Homebrew's `docker` is only the CLI (and would shadow the apt one on PATH), and session-manager-plugin is a cask, which Linux cannot use.
 - `.claude/CLAUDE.md` is linked to `~/.claude/CLAUDE.md` (user-level instructions for Claude Code): it tells Claude to use the tools installed here (ghq, gwq, gh, ast-grep, etc.).
 - `.codex/AGENTS.md` is a symlink to `.claude/CLAUDE.md` and is linked to `~/.codex/AGENTS.md`, so Codex CLI gets the same instructions. Edit `.claude/CLAUDE.md`.
 - `wn` (`gwq-fzf`) creates a new worktree and automatically copies all `.env*` files (e.g. `.env`, `.env.local`; `*.example` and `node_modules` are skipped) from the original worktree into it. Be aware that this includes any secrets stored in those files.
