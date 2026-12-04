@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Weekly, to catch breakage from outside this repo (Homebrew, official installers).
+  schedule:
+    - cron: "0 0 * * 1" # Monday 09:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # adds -o pipefail
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: shellcheck install.sh
+      - uses: docker://rhysd/actionlint:1.7.12
+        with:
+          args: -color
+      # shellcheck cannot read zsh, so only check the syntax.
+      - run: sudo apt-get install -y zsh
+      - run: zsh -n .zshrc .zshenv
+
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest] # ubuntu stands in for WSL2
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # install.sh clones main when the repo is missing, so put this checkout
+      # where it looks, to test the pull request's version.
+      - name: Place the repo at the path install.sh uses
+        run: |
+          DOTFILE_DIR="$HOME/ghq/github.com/miyakoshi-3854/dotfiles"
+          echo "DOTFILE_DIR=$DOTFILE_DIR" >>"$GITHUB_ENV"
+          mkdir -p "$(dirname "$DOTFILE_DIR")"
+          cp -R "$GITHUB_WORKSPACE" "$DOTFILE_DIR"
+
+      # There is no tty to answer the prompt. With this file present, install.sh skips it.
+      - name: Create the Git identity
+        run: |
+          mkdir -p ~/.config/git
+          printf '[user]\n    name = CI\n    email = ci@example.com\n' >~/.config/git/config.local
+
+      # The runner image ships Homebrew with formulae as of the image build, and
+      # disables auto-update (HOMEBREW_NO_AUTO_UPDATE). A new machine installs
+      # Homebrew fresh, so update it to install the same versions.
+      - name: Update Homebrew preinstalled on the runner
+        run: |
+          for brew in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+            if [ -x "$brew" ]; then "$brew" update; fi
+          done
+
+      # Run it the way the README does: `curl ... | bash` reads the script from stdin.
+      # mise calls the GitHub API to resolve tools; without a token the runner's
+      # shared IP hits the anonymous rate limit (403).
+      - name: First run
+        env:
+          MISE_GITHUB_TOKEN: ${{ github.token }}
+        run: bash <"$DOTFILE_DIR/install.sh"
+
+      - name: Second run
+        env:
+          MISE_GITHUB_TOKEN: ${{ github.token }}
+        run: bash <"$DOTFILE_DIR/install.sh" 2>&1 | tee "$RUNNER_TEMP/second-run.log"
+
+      - name: Check that the second run changed nothing
+        run: |
+          status=0
+          # brew bundle colors its output even without a tty, so strip the color codes first.
+          # "Installing apt packages..." is printed on every run; apt-get skips what is installed.
+          if sed -E $'s/\x1b\\[[0-9;]*m//g' "$RUNNER_TEMP/second-run.log" |
+            grep -E '^(backup: |Installing )' | grep -v '^Installing apt packages'; then
+            echo "::error::The second run backed up or installed something again."
+            status=1
+          fi
+          if [ -n "$(git -C "$DOTFILE_DIR" status --porcelain)" ]; then
+            echo "::error::install.sh changed files in the repo."
+            git -C "$DOTFILE_DIR" status --short
+            git -C "$DOTFILE_DIR" diff
+            status=1
+          fi
+          exit "$status"

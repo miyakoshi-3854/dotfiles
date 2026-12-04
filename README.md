@@ -20,11 +20,13 @@ dotfiles/
 │   ├── karabiner/karabiner.json
 │   ├── mise/config.toml
 │   └── starship/config.toml
+├── .github/workflows/ci.yml
 ├── .zshenv
 ├── .zshrc
 ├── Brewfile
 ├── apt.txt
-└── install.sh
+├── install.sh
+└── renovate.json
 ```
 
 ## Install
@@ -98,17 +100,28 @@ Installed as Homebrew casks. All apps update themselves, so `brew upgrade` skips
 
 ### Languages (mise)
 
-| Tool | Version |
-|------|---------|
+Versions are pinned in `.config/mise/config.toml` and updated by [Renovate](https://docs.renovatebot.com) (Node.js stays on LTS releases).
+
+| Tool | Note |
+|------|------|
 | [Node.js](https://nodejs.org) | LTS |
-| [agent-browser](https://www.npmjs.com/package/agent-browser) | latest |
-| [TypeScript](https://www.typescriptlang.org) | latest |
-| [pnpm](https://pnpm.io) | latest |
-| [Python](https://www.python.org) | latest |
-| [Terraform](https://www.terraform.io) | 1.16.6 (a project's `.terraform-version` takes precedence) |
-| [uv](https://docs.astral.sh/uv/) | latest |
+| [agent-browser](https://www.npmjs.com/package/agent-browser) | |
+| [TypeScript](https://www.typescriptlang.org) | |
+| [pnpm](https://pnpm.io) | |
+| [Python](https://www.python.org) | |
+| [Terraform](https://www.terraform.io) | A project's `.terraform-version` takes precedence |
+| [uv](https://docs.astral.sh/uv/) | |
 
 C compilers (`gcc`, `make`) come from `build-essential` in `apt.txt` on Linux, and from Xcode Command Line Tools on macOS.
+
+## CI
+
+`.github/workflows/ci.yml` runs on pull requests, pushes to `main`, and weekly:
+
+- Lint: `shellcheck install.sh`, `actionlint`, and `zsh -n` on `.zshrc` / `.zshenv`
+- Install: runs `install.sh` on macOS and Ubuntu (standing in for WSL2), then runs it again and fails if the second run backs up files, installs anything again, or changes files in this repo
+
+Renovate (`renovate.json`) opens PRs on Monday mornings for mise tools and GitHub Actions, with non-major updates grouped into one PR each.
 
 ## Notes
 
