@@ -5,10 +5,10 @@
 node = "26.14.0"
 "npm:agent-browser" = "0.45.0"
 "npm:typescript" = "7.0.2"
-pnpm = "12.25.1"
+pnpm = "12.26.0"
 python = "3.15.2"
-terraform = "1.16.6"
-uv = "0.13.12"
+terraform = "1.17.3"
+uv = "0.13.13"
 
 [env]
 _.path = ["~/.local/bin", "/opt/homebrew/opt/libpq/bin", "/home/linuxbrew/.linuxbrew/opt/libpq/bin"]
