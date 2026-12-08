@@ -94,6 +94,7 @@ Installed as Homebrew casks. All apps update themselves, so `brew upgrade` skips
 | [Ghostty](https://ghostty.org) | Terminal emulator (One Hunter Material colors, matching Cursor's terminal) |
 | [Cursor](https://cursor.com) | AI code editor |
 | [Zed](https://zed.dev) | Code editor |
+| [Orca](https://orca.dev) | IDE for running AI coding agents in parallel across worktrees (also installs the `orca` CLI) |
 | [Google Chrome](https://www.google.com/chrome/) | Web browser |
 | [Zen](https://zen-browser.app) | Web browser |
 | [Karabiner-Elements](https://karabiner-elements.pqrs.org) | Keyboard remapper (Caps Lock → F18 for input source toggle, left Control + IJKL → arrow keys) |

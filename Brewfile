@@ -43,6 +43,8 @@ if OS.mac?
   cask "ghostty"
   cask "cursor"
   cask "zed"
+  tap "stablyai/orca", trusted: true
+  cask "stablyai/orca/orca" # agent IDE; also puts the `orca` CLI on PATH
   cask "google-chrome"
   cask "zen"
   cask "karabiner-elements" # its pkg installer asks for the sudo password
