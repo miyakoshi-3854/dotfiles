@@ -41,8 +41,10 @@ if OS.mac?
   # GUI apps (casks are not available on Linux)
   # All apps update themselves, so `brew upgrade` skips them.
   cask "ghostty"
-  cask "cursor"
+  cask "grok-build-app" # Cursor, renamed in Homebrew
   cask "zed"
+  tap "stablyai/orca", trusted: true
+  cask "stablyai/orca/orca" # agent IDE; also puts the `orca` CLI on PATH
   cask "google-chrome"
   cask "zen"
   cask "karabiner-elements" # its pkg installer asks for the sudo password
