@@ -22,6 +22,9 @@ fzf やシェルを起動して入力を待つと、エージェントからは�
 
 - 作成: リポジトリの中で `gwq add -b <branch>`
   - 配置は `~/ghq/github.com/<owner>/<repo>=<branch>`（ブランチ名の `/` と `:` は `-` になる）
+  - 引数は `gwq add [branch] [path]`。2つ目の引数は配置先のパスで、`git worktree add` のような起点（start-point）ではない。`gwq add -b <branch> origin/main` と書くと、リポジトリの中に `origin/main` というディレクトリができて、そこが worktree になる。パスは渡さない
+  - 新しいブランチは今の HEAD から切られる。`origin/main` など別の起点から切るときは、先に `git branch --no-track <branch> origin/main` でブランチを作り、`-b` なしの `gwq add <branch>` で worktree にする
+  - 作成後に `git worktree list` でパスが `<repo>=<branch>` の形になっているか確かめる
   - 作成後、元の worktree から `.env*` ファイル（`*.example` を除く、`node_modules` 配下は除く）を同じ相対パスにコピーする。人間用の `wn` コマンドが同じことをしているため、ないと動かない
 - 一覧: `gwq list`（全リポジトリ分は `gwq list -g`、機械的に読むときは `--json`）
 - パス取得: `git worktree list --porcelain` から解決する（`gwq get` は複数一致すると fzf が開く）
