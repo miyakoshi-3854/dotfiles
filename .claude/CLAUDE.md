@@ -1,6 +1,6 @@
 # 開発環境で使うツール
 
-ここに書いたツールはすべてインストール済み。汎用的なやり方（find, git clone, git worktree add, Web ページ取得ツール など）より優先して使う。
+ここに書いたツールはすべてインストール済み。汎用的なやり方（find, git clone, Web ページ取得ツール など）より優先して使う。
 
 ## 対話モードで止まる操作は使わない
 
@@ -16,15 +16,14 @@ fzf やシェルを起動して入力を待つと、エージェントからは�
 - リポジトリを探すときは `ghq list -p | grep <name>`（find で探さない）
 - clone は `ghq get <owner>/<repo>`（git clone は使わない）
 
-## worktree: gwq
+## worktree: ghq の隣に git worktree add で作り、gwq で管理する
 
-`git worktree add` やエージェント組み込みの worktree 機能（Claude Code の EnterWorktree、Codex の worktree など）は使わず、gwq で作る。
+worktree はリポジトリの隣、`~/ghq/github.com/<owner>/<repo>=<branch>` に置く（ブランチ名の `/` と `:` は `-` にする）。人間用の `wn` / `r` や gwq と同じ並びになり、人から作業が見える。エージェント組み込みの worktree 機能（Claude Code の EnterWorktree、Codex の worktree など）は置き場所が変わるので使わない。
 
-- 作成: リポジトリの中で `gwq add -b <branch>`
-  - 配置は `~/ghq/github.com/<owner>/<repo>=<branch>`（ブランチ名の `/` と `:` は `-` になる）
-  - 引数は `gwq add [branch] [path]`。2つ目の引数は配置先のパスで、`git worktree add` のような起点（start-point）ではない。`gwq add -b <branch> origin/main` と書くと、リポジトリの中に `origin/main` というディレクトリができて、そこが worktree になる。パスは渡さない
-  - 新しいブランチは今の HEAD から切られる。`origin/main` など別の起点から切るときは、先に `git branch --no-track <branch> origin/main` でブランチを作り、`-b` なしの `gwq add <branch>` で worktree にする
-  - 作成後に `git worktree list` でパスが `<repo>=<branch>` の形になっているか確かめる
+- 作成: `git worktree add -b <branch> <path> <start-point>`
+  - 例: `git worktree add -b feat/foo ~/ghq/github.com/<owner>/<repo>=feat-foo origin/main`
+  - パスは必ず上の形の絶対パスで渡す。相対パスや省略はしない
+  - `gwq add` は使わない。2つ目の引数が起点ではなくパスで、`gwq add -b <branch> origin/main` と書くとリポジトリの中の `origin/main` に worktree ができる
   - 作成後、元の worktree から `.env*` ファイル（`*.example` を除く、`node_modules` 配下は除く）を同じ相対パスにコピーする。人間用の `wn` コマンドが同じことをしているため、ないと動かない
 - 一覧: `gwq list`（全リポジトリ分は `gwq list -g`、機械的に読むときは `--json`）
 - パス取得: `git worktree list --porcelain` から解決する（`gwq get` は複数一致すると fzf が開く）
