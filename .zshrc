@@ -1,6 +1,16 @@
 # enable completion system (defines compdef, used by the completions below)
 autoload -Uz compinit && compinit
 
+# history: set the file and sizes here, since the system defaults differ
+# (macOS keeps only 1000 lines; Ubuntu sets no HISTFILE, so nothing is saved).
+HISTFILE=~/.zsh_history
+HISTSIZE=100000
+SAVEHIST=100000
+setopt SHARE_HISTORY        # write each command at once and read other shells' ones
+setopt HIST_IGNORE_ALL_DUPS # drop the older copy when a command repeats
+setopt HIST_IGNORE_SPACE    # a command starting with a space is not saved
+setopt HIST_REDUCE_BLANKS   # squeeze extra spaces before saving
+
 # tool integrations (prompt, runtimes, completions, fzf key bindings)
 eval "$(starship init zsh)"
 eval "$(mise activate zsh)"
