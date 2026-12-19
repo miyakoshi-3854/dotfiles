@@ -1,8 +1,4 @@
 version: 1
 aliases:
-    co: pr checkout
-    rv: repo view
-    pv: pr view
-    wl: run list
-    ww: run watch
-    wv: run view --web
+    rv: repo view --web
+    pv: pr view --web
