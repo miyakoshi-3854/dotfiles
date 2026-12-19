@@ -1,20 +1,38 @@
-[include]
-    path = ~/.config/git/config.local
 [pull]
     ff = only
-    rebase = false
 [core]
-    eol = lf
-    ignorecase = false
     quotepath = false
 [init]
     defaultBranch = main
 [fetch]
     prune = true
+[push]
+    # First push of a new branch creates origin/<branch> and tracks it.
+    autoSetupRemote = true
+[branch]
+    # Track the start point only when it has the same name, so a branch made
+    # from origin/main does not track main (which would block a plain push).
+    autoSetupMerge = simple
+    sort = -committerdate
+[tag]
+    sort = version:refname
+[diff]
+    algorithm = histogram
+    colorMoved = plain
+    mnemonicPrefix = true
+[merge]
+    conflictStyle = zdiff3
+[rerere]
+    enabled = true
 [rebase]
     autosquash = true
+    autoStash = true
+    updateRefs = true
+[help]
+    autocorrect = prompt
 [alias]
-    m = merge
+    sw = switch
+    br = branch
     pl = pull
     ps = push
     sl = stash list
@@ -23,12 +41,13 @@
     s = status -sb
     d = diff
     dc = diff --cached
-    c = commit
     cm = commit -m
-    ca = commit --amend
     l = log --oneline --graph --decorate
     undo = reset --soft HEAD^
 [ghq]
     root = ~/ghq
 [url "git@github.com:"]
     insteadOf = https://github.com/
+# Last, so per-machine settings override the ones above.
+[include]
+    path = ~/.config/git/config.local
