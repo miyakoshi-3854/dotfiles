@@ -54,7 +54,7 @@ This single command will:
 |------|---------|-------|
 | `apt.txt` | apt | Base packages for Linux (build tools, zsh, etc.) |
 | `Brewfile` | Homebrew | CLI tools (shared by macOS and Linux), GUI apps (macOS only) |
-| `.config/mise/config.toml` | mise | Language runtimes |
+| `.config/mise/config.toml` | mise | Language runtimes, and agent-browser (see below) |
 
 ### CLI tools (Brewfile)
 
@@ -106,7 +106,6 @@ Versions are pinned in `.config/mise/config.toml` and updated by [Renovate](http
 | Tool | Description |
 |------|-------------|
 | [Node.js](https://nodejs.org) | JavaScript runtime |
-| [agent-browser](https://www.npmjs.com/package/agent-browser) | Browser automation CLI for AI agents |
 | [TypeScript](https://www.typescriptlang.org) | TypeScript compiler |
 | [pnpm](https://pnpm.io) | Node.js package manager |
 | [Python](https://www.python.org) | Python runtime |
@@ -114,6 +113,15 @@ Versions are pinned in `.config/mise/config.toml` and updated by [Renovate](http
 | [uv](https://docs.astral.sh/uv/) | Python package and project manager |
 
 C compilers (`gcc`, `make`) come from `build-essential` in `apt.txt` on Linux, and from Xcode Command Line Tools on macOS.
+
+### agent-browser (mise)
+
+[agent-browser](https://agent-browser.dev) is a browser automation CLI for AI agents. It is a CLI tool, but it is installed from npm with mise, not with Homebrew:
+
+- Homebrew's formula depends on Homebrew's own Node.js, a second one beside mise's.
+- The native binaries on GitHub Releases come without the skill files that `agent-browser skills get core` reads.
+
+Its version is pinned and updated by Renovate, like the languages above.
 
 ## CI
 

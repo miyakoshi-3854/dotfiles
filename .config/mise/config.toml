@@ -3,12 +3,15 @@
 # Versions are pinned and updated by Renovate (renovate.json).
 [tools]
 node = "26.15.0"
-"npm:agent-browser" = "0.45.0"
 "npm:typescript" = "7.0.2"
 pnpm = "12.29.0"
 python = "3.15.3"
 terraform = "1.17.3"
 uv = "0.13.15"
+
+# Not a language: a CLI tool, here instead of the Brewfile because Homebrew's
+# formula brings its own Node.js (see README).
+"npm:agent-browser" = "0.45.0"
 
 [env]
 # ~/.local/bin is added by .zshenv.
