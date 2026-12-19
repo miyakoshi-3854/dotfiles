@@ -34,8 +34,13 @@ jobs:
         with:
           args: -color
       # shellcheck cannot read zsh, so only check the syntax.
+      # zsh -n reads only its first file (the rest become $1, $2, ...),
+      # so check each file on its own.
       - run: sudo apt-get install -y zsh
-      - run: zsh -n .zshrc .zshenv
+      - run: |
+          for f in .zshrc .zshenv; do
+            zsh -n "$f"
+          done
 
   install:
     strategy:
