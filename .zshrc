@@ -80,19 +80,8 @@ function gwq-fzf() {
     return
   fi
 
-  # Copy all .env* files (e.g. .env, .env.local) from the original worktree
-  local copied=0 env_file
-  while IFS= read -r env_file; do
-    local relative="${env_file#${repo_path}/}"
-    local dest="${new_path}/${relative}"
-    mkdir -p "$(dirname "$dest")"
-    cp "$env_file" "$dest"
-    copied=$((copied + 1))
-  done < <(find "${repo_path}" \( -name .git -o -name node_modules \) -prune -o \
-    -type f -name ".env*" -not -name "*.example" -print)
-  if [ "$copied" -gt 0 ]; then
-    echo "Copied ${copied} .env file(s)"
-  fi
+  # Copy .env* files from the main worktree (same script as Orca's setup script)
+  copy-env-files "$new_path"
 
   cd "$new_path"
 }

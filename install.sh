@@ -124,6 +124,7 @@ link .config/mise/config.toml
 link .config/git/config
 link .config/gh/config.yml
 link .config/gwq/config.toml
+link .local/bin/copy-env-files
 # Karabiner rewrites karabiner.json by replacing the file, which would turn a
 # file symlink into a regular file. Link the whole directory instead.
 link .config/karabiner

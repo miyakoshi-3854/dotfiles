@@ -21,6 +21,7 @@ dotfiles/
 │   ├── mise/config.toml
 │   └── starship/config.toml
 ├── .github/workflows/ci.yml
+├── .local/bin/copy-env-files
 ├── .zshenv
 ├── .zshrc
 ├── Brewfile
@@ -141,5 +142,6 @@ Vulnerability fixes skip the schedule and are merged once CI passes, whatever th
 - `.claude/CLAUDE.md` is linked to `~/.claude/CLAUDE.md` (user-level instructions for Claude Code): it tells Claude to use the tools installed here (ghq, gwq, gh, ast-grep, etc.).
 - `.codex/AGENTS.md` is a symlink to `.claude/CLAUDE.md` and is linked to `~/.codex/AGENTS.md`, so Codex CLI gets the same instructions. Edit `.claude/CLAUDE.md`.
 - `wn` (`gwq-fzf`) creates a new worktree and automatically copies all `.env*` files (e.g. `.env`, `.env.local`; `*.example` and `node_modules` are skipped) from the original worktree into it. Be aware that this includes any secrets stored in those files.
+- The copy is done by `copy-env-files` (linked to `~/.local/bin`). Use it as each repo's setup script in Orca too, so worktrees Orca creates get the same files: `copy-env-files "$ORCA_WORKTREE_PATH"`.
 - `.config/karabiner` is linked as a whole directory: Karabiner-Elements saves `karabiner.json` by replacing the file, which would break a file symlink. Changes made in the Karabiner GUI show up as diffs in this repo.
 - After installing Karabiner-Elements, allow its background items, driver extension, and Input Monitoring in System Settings. To make Caps Lock toggle the input source, set System Settings → Keyboard → Keyboard Shortcuts → Input Sources → "Select the previous input source" to F18 (press Caps Lock).
