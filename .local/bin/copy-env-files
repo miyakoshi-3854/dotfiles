@@ -1,0 +1,42 @@
+#!/bin/bash
+# Copy .env* files (except *.example, and nothing under node_modules) from the
+# main worktree into a new worktree, keeping their relative paths.
+#
+# Usage: copy-env-files [<dest-worktree> [<source-worktree>]]
+#   dest   defaults to the current directory
+#   source defaults to the repository's main worktree
+#
+# Used by `wn` in .zshrc and as the Orca setup script:
+#   copy-env-files "$ORCA_WORKTREE_PATH"
+
+set -euo pipefail
+
+dest=$(cd "${1:-.}" && pwd -P)
+
+if [ -n "${2:-}" ]; then
+  src=$(cd "$2" && pwd -P)
+else
+  # The first entry of `git worktree list` is always the main worktree.
+  src=$(git -C "$dest" worktree list --porcelain | awk '/^worktree /{print substr($0, 10); exit}')
+fi
+
+if [ -z "$src" ] || [ ! -d "$src" ]; then
+  echo "copy-env-files: could not find the main worktree for $dest" >&2
+  exit 1
+fi
+
+if [ "$src" = "$dest" ]; then
+  echo "copy-env-files: $dest is the main worktree; nothing to copy"
+  exit 0
+fi
+
+copied=0
+while IFS= read -r -d '' env_file; do
+  relative="${env_file#"$src"/}"
+  mkdir -p "$(dirname "$dest/$relative")"
+  cp "$env_file" "$dest/$relative"
+  copied=$((copied + 1))
+done < <(find "$src" \( -name .git -o -name node_modules \) -prune -o \
+  -type f -name '.env*' -not -name '*.example' -print0)
+
+echo "Copied ${copied} .env file(s) from $src"

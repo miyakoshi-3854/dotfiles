@@ -16,18 +16,27 @@ fzf やシェルを起動して入力を待つと、エージェントからは�
 - リポジトリを探すときは `ghq list -p | grep <name>`（find で探さない）
 - clone は `ghq get <owner>/<repo>`（git clone は使わない）
 
-## worktree: ghq の隣に git worktree add で作り、gwq で管理する
+## worktree: エージェントは Orca で作る
 
-worktree はリポジトリの隣、`~/ghq/github.com/<owner>/<repo>=<branch>` に置く（ブランチ名の `/` と `:` は `-` にする）。人間用の `wn` / `r` や gwq と同じ並びになり、人から作業が見える。エージェント組み込みの worktree 機能（Claude Code の EnterWorktree、Codex の worktree など）は置き場所が変わるので使わない。
+置き場所は2つある。どちらも同じリポジトリの git worktree なので、Orca の画面と `gwq list` の両方に出る。
 
-- 作成: `git worktree add -b <branch> <path> <start-point>`
-  - 例: `git worktree add -b feat/foo ~/ghq/github.com/<owner>/<repo>=feat-foo origin/main`
-  - パスは必ず上の形の絶対パスで渡す。相対パスや省略はしない
+- エージェントが作るもの: Orca が管理する `~/orca/workspaces/<repo>/<name>`
+- 人が `wn` で作るもの: ghq の隣の `~/ghq/github.com/<owner>/<repo>=<branch>`
+
+エージェント組み込みの worktree 機能（Claude Code の EnterWorktree、Codex の worktree など）は置き場所が変わるので使わない。
+
+- 作成: `orca worktree create --name <name> --no-parent --json`
+  - 起点はリポジトリごとの base ref（`orca repo set-base-ref` で `origin/<デフォルトブランチ>` にしてある）。ほかの起点が要るときだけ `--base-branch`
+  - 今いるリポジトリなら `--repo` は省く。別のリポジトリは `--repo path:<path>`。Orca に未登録なら先に `orca repo add --path <path>` と `orca repo set --repo path:<path> --external-worktree-visibility show`
+  - `.env*` ファイルは Orca の setup script（`copy-env-files`）がコピーする。リポジトリに setup が設定されていないときは `copy-env-files <worktree のパス>` を実行する
+  - 別の agent に作業を渡すときは `--agent` と `--prompt` を付ける（orca-cli skill を参照）
+- Orca が動いていない（`orca status --json` の `result.app.running` が false）ときは ghq の隣に作る
+  - `git worktree add -b <branch> ~/ghq/github.com/<owner>/<repo>=<branch> <start-point>`（パスのブランチ名は `/` と `:` を `-` にする。パスは必ず絶対パス）
   - `gwq add` は使わない。2つ目の引数が起点ではなくパスで、`gwq add -b <branch> origin/main` と書くとリポジトリの中の `origin/main` に worktree ができる
-  - 作成後、元の worktree から `.env*` ファイル（`*.example` を除く、`node_modules` 配下は除く）を同じ相対パスにコピーする。人間用の `wn` コマンドが同じことをしているため、ないと動かない
-- 一覧: `gwq list`（全リポジトリ分は `gwq list -g`、機械的に読むときは `--json`）
-- パス取得: `git worktree list --porcelain` から解決する（`gwq get` は複数一致すると fzf が開く）
-- 削除: 一意に一致するパターンを指定して `gwq remove <pattern>`。先に `-d`（dry-run）で対象を確認する。ブランチも消すときは `-b`
+  - 作成後に `copy-env-files <そのパス>` を実行する
+- 一覧: `orca worktree list --json`、またはリポジトリの中で `gwq list --json`
+- パス取得: `orca worktree list --json` の `path`、または `git worktree list --porcelain`（`gwq get` は複数一致すると fzf が開く）
+- 削除: Orca のものは `orca worktree rm --worktree path:<path> --json`（ブランチも消すときは `--delete-branch`。マージ済みのときだけ消える）。ghq の隣のものは一意に一致するパターンで `gwq remove <pattern>`、先に `-d` で対象を確認し、ブランチも消すときは `-b`。どちらも未コミットの変更を捨てる `--force` は頼まれたときだけ
 
 ## GitHub: gh
 
