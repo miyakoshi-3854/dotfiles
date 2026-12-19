@@ -11,7 +11,8 @@ terraform = "1.17.3"
 uv = "0.13.15"
 
 [env]
-_.path = ["~/.local/bin", "/opt/homebrew/opt/libpq/bin", "/home/linuxbrew/.linuxbrew/opt/libpq/bin"]
+# ~/.local/bin is added by .zshenv.
+_.path = ["/opt/homebrew/opt/libpq/bin", "/home/linuxbrew/.linuxbrew/opt/libpq/bin"]
 
 [settings]
 trusted_config_paths = ["~/ghq"]
