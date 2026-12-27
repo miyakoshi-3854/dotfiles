@@ -19,7 +19,13 @@ dotfiles/
 │   ├── gwq/config.toml
 │   ├── karabiner/karabiner.json
 │   ├── mise/config.toml
-│   └── starship/config.toml
+│   ├── starship/config.toml
+│   └── zed/
+│       ├── settings.json
+│       ├── keymap.json
+│       └── themes/
+│           ├── grok-build.json
+│           └── OneHunter-LICENSE.txt
 ├── .github/workflows/ci.yml
 ├── .local/bin/copy-env-files
 ├── .zshenv
@@ -135,10 +141,18 @@ Renovate (`renovate.json`) opens PRs on Monday mornings for mise tools and GitHu
 Non-major PRs are merged by Renovate once every CI check passes (`platformAutomerge` is off: this repo has no branch protection, and GitHub's native auto-merge could merge before CI finishes). Major updates are merged by hand.
 Vulnerability fixes skip the schedule and are merged once CI passes, whatever the update type: GitHub's Dependabot alerts cover GitHub Actions, and OSV covers the `npm:` tools in mise. Node.js, Python, pnpm, uv and Terraform are not in either database, so they get fixes through the weekly updates.
 
+## Zed on macOS
+
+`install.sh` links the settings, keymap and theme individually. Zed installs HTML and Material Icon Theme on startup. The dark theme adapts [One Hunter Material](.config/zed/themes/OneHunter-LICENSE.txt) by Railly Hugo, and the light theme uses colors from Grok Build Light.
+
+- Press ⌘B to toggle the right dock for files, Git, outline and agents. Use ⌘+ and ⌘− to resize the editor and UI together, or ⌘0 to reset both to 17 px.
+- Open a project and press ⌃⌘C for Claude or ⇧⌘X for Codex. Sign in locally as needed. Press ⌘Enter to send.
+- Changes to linked files appear in `git status`. Review them for secrets before committing. Credentials, prompt databases and conversation history stay local.
+
 ## Notes
 
 - Once a day, the first new shell pulls this repo in the background (`git pull --ff-only`) and runs `mise install`, so the updates Renovate merges reach this machine. It does nothing when the repo is not on `main` or has local changes. If it fails, the next shell prints one line; the last run's output is in `~/.local/state/dotfiles/update.log`. To run it again right away, delete `~/.local/state/dotfiles/last-run` and open a new shell.
-- On Linux (WSL2), `install.sh` does not install Docker Engine or session-manager-plugin: install them by hand when needed, Docker Engine from [Docker's apt repository](https://docs.docker.com/engine/install/ubuntu/) and session-manager-plugin from [AWS's `.deb`](https://docs.aws.amazon.com/systems-manager/latest/userguide/install-plugin-debian-and-ubuntu.html). Homebrew's `docker` is only the CLI (and would shadow the apt one on PATH), and session-manager-plugin is a cask, which Linux cannot use.
+- On Linux (WSL2), install [Docker Engine](https://docs.docker.com/engine/install/ubuntu/) and [session-manager-plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/install-plugin-debian-and-ubuntu.html) manually when needed. Homebrew's `docker` CLI would shadow the apt one on PATH. The `gwq` cask supports both Linux and macOS.
 - `.claude/CLAUDE.md` is linked to `~/.claude/CLAUDE.md` (user-level instructions for Claude Code): it tells Claude to use the tools installed here (ghq, gwq, gh, ast-grep, etc.).
 - `.codex/AGENTS.md` is a symlink to `.claude/CLAUDE.md` and is linked to `~/.codex/AGENTS.md`, so Codex CLI gets the same instructions. Edit `.claude/CLAUDE.md`.
 - `wn` (`gwq-fzf`) creates a new worktree and automatically copies all `.env*` files (e.g. `.env`, `.env.local`; `*.example` and `node_modules` are skipped) from the original worktree into it. Be aware that this includes any secrets stored in those files.
