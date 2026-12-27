@@ -14,13 +14,6 @@
   "claudeCode.preferredLocation": "panel",
   "claudeCode.hideOnboarding": true,
   "window.confirmSaveUntitledWorkspace": false,
-  "clangd.fallbackFlags": [
-    "-I${workspaceFolder}",
-    "-I${workspaceFolder}/include",
-    "-Wall",
-    "-Wextra",
-    "-Werror"
-  ],
   "explorer.confirmDragAndDrop": false,
   "workbench.statusBar.visible": false,
   "workbench.editorAssociations": {
