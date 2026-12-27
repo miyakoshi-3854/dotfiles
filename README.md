@@ -16,6 +16,10 @@ dotfiles/
 │   │   ├── config
 │   │   └── themes/OneHunter-Material
 │   ├── git/config
+│   ├── grok-build/
+│   │   ├── extensions.txt
+│   │   ├── keybindings.json
+│   │   └── settings.json
 │   ├── gwq/config.toml
 │   ├── karabiner/karabiner.json
 │   ├── mise/config.toml
@@ -99,7 +103,7 @@ Installed as Homebrew casks. All apps update themselves, so `brew upgrade` skips
 | App | Description |
 |-----|-------------|
 | [Ghostty](https://ghostty.org) | Terminal emulator (One Hunter Material colors, matching Cursor's terminal) |
-| [Cursor](https://cursor.com) | AI code editor |
+| Grok Build | AI code editor (formerly Cursor) |
 | [Zed](https://zed.dev) | Code editor |
 | [Orca](https://orca.dev) | IDE for running AI coding agents in parallel across worktrees (also installs the `orca` CLI) |
 | [Google Chrome](https://www.google.com/chrome/) | Web browser |
@@ -140,6 +144,14 @@ Its version is pinned and updated by Renovate, like the languages above.
 Renovate (`renovate.json`) opens PRs on Monday mornings for mise tools and GitHub Actions, with non-major updates grouped into one PR each.
 Non-major PRs are merged by Renovate once every CI check passes (`platformAutomerge` is off: this repo has no branch protection, and GitHub's native auto-merge could merge before CI finishes). Major updates are merged by hand.
 Vulnerability fixes skip the schedule and are merged once CI passes, whatever the update type: GitHub's Dependabot alerts cover GitHub Actions, and OSV covers the `npm:` tools in mise. Node.js, Python, pnpm, uv and Terraform are not in either database, so they get fixes through the weekly updates.
+
+## Grok Build on macOS
+
+Grok Build still uses `~/Library/Application Support/Cursor/User`. The macOS installer links `keybindings.json` and merges the [shared settings](.config/grok-build/settings.json) into the local settings file. Shared values take precedence on each run. The installer backs up files before replacing them and leaves commented JSON and existing settings symlinks untouched.
+
+Edit the shared settings in this repo to carry changes to other machines. Keep machine-specific paths, credentials and profile data on each Mac.
+
+The bundled CLI installs missing IDs from [extensions.txt](.config/grok-build/extensions.txt). Existing extensions keep their versions. Sign in to Claude and Codex locally. To match this setup, disable Python Debugger (`ms-python.debugpy`) in the Extensions view on a new Mac.
 
 ## Zed on macOS
 

@@ -103,7 +103,7 @@ fi
 # ── Symlinks ──────────────────────────────────────────────────────────────────
 link() {
   local src="$DOTFILE_DIR/$1"
-  local dest="$HOME/$1"
+  local dest="$HOME/${2:-$1}"
   mkdir -p "$(dirname "$dest")"
   if [ -e "$dest" ] && [ ! -L "$dest" ]; then
     local backup
@@ -115,9 +115,47 @@ link() {
   echo "linked: $dest"
 }
 
+install_grok_build() {
+  local src=".config/grok-build"
+  local user_dir="Library/Application Support/Cursor/User"
+  local settings="$HOME/$user_dir/settings.json"
+  local cli="/Applications/Grok Build.app/Contents/Resources/app/bin/cursor"
+  local tmp backup installed id
+  local -a missing=()
+
+  link "$src/keybindings.json" "$user_dir/keybindings.json"
+
+  # Keep machine-specific settings in Cursor's user file. Never write them to the repo.
+  if [ -L "$settings" ]; then
+    echo "Grok Build: leaving existing settings symlink alone" >&2
+  elif [ ! -e "$settings" ]; then
+    install -m 600 "$src/settings.json" "$settings"
+  elif ! jq -se 'length == 1 and (.[0] | type == "object")' "$settings" >/dev/null 2>&1; then
+    echo "Grok Build: merge $src/settings.json manually (existing settings may contain comments)" >&2
+  elif ! jq -se '.[0] == (.[0] * .[1])' "$settings" "$src/settings.json" >/dev/null; then
+    tmp=$(mktemp "$settings.tmp.XXXXXX")
+    jq -se '.[0] * .[1]' "$settings" "$src/settings.json" >"$tmp"
+    backup="$settings.bak.$(date +%Y%m%d%H%M%S)"
+    cp -p "$settings" "$backup"
+    echo "backup: $backup"
+    mv "$tmp" "$settings"
+  fi
+
+  installed=$("$cli" --list-extensions </dev/null)
+  while IFS= read -r id; do
+    if [ -n "$id" ] && ! grep -Fqix -- "$id" <<<"$installed"; then
+      missing+=(--install-extension "$id")
+    fi
+  done <"$src/extensions.txt"
+  if [ "${#missing[@]}" -gt 0 ]; then
+    "$cli" "${missing[@]}" </dev/null
+  fi
+}
+
 link .config/ghostty/config
 link .config/ghostty/themes/OneHunter-Material
 if [ "$OS" = "Darwin" ]; then
+  install_grok_build
   # Keep Zed's prompt database and other local state outside the repo.
   link .config/zed/themes/grok-build.json
   link .config/zed/keymap.json

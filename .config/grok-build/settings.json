@@ -1,0 +1,33 @@
+{
+  "window.autoDetectColorScheme": true,
+  "workbench.preferredDarkColorTheme": "One Hunter Theme Material",
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.agentsWindowButton.enabled": false,
+  "workbench.layoutControl.enabled": false,
+  "editor.insertSpaces": false,
+  "[python]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4,
+    "editor.detectIndentation": false
+  },
+  "git.autofetch": true,
+  "claudeCode.preferredLocation": "panel",
+  "claudeCode.hideOnboarding": true,
+  "window.confirmSaveUntitledWorkspace": false,
+  "clangd.fallbackFlags": [
+    "-I${workspaceFolder}",
+    "-I${workspaceFolder}/include",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "explorer.confirmDragAndDrop": false,
+  "workbench.statusBar.visible": false,
+  "workbench.editorAssociations": {
+    "*.pdf": "default"
+  },
+  "workbench.editor.enablePreview": false,
+  "claudeCode.newLook": true,
+  "chatgpt.composerEnterBehavior": "cmdAlways",
+  "claudeCode.useCtrlEnterToSend": true
+}
