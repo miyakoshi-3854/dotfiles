@@ -1,0 +1,12 @@
+anthropic.claude-code
+anysphere.cursorpyright
+anysphere.remote-ssh
+eamodio.gitlens
+ms-ceintl.vscode-language-pack-ja
+ms-python.debugpy
+ms-python.python
+oderwat.indent-rainbow
+openai.chatgpt
+openai.codex-audio
+pkief.material-icon-theme
+raillyhugo.one-hunter

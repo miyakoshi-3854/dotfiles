@@ -1,0 +1,32 @@
+// 既定値を上書きするには、このファイル内にキー バインドを挿入します
+[
+	{
+		"key": "ctrl+cmd+c",
+		"command": "claude-vscode.editor.open",
+		"when": "!config.claudeCode.useTerminal"
+	},
+	{
+		"key": "shift+cmd+escape",
+		"command": "-claude-vscode.editor.open",
+		"when": "!config.claudeCode.useTerminal"
+	},
+	{
+		"key": "cmd+n",
+		"command": "-chatgpt.newChat",
+		"when": "chatgpt.supportsNewChatKeyShortcut"
+	},
+	{
+		"key": "shift+cmd+x",
+		"command": "-workbench.view.extensions",
+		"when": "viewContainer.workbench.view.extensions.enabled"
+	},
+	{
+		"key": "shift+cmd+x",
+		"command": "chatgpt.openSidebar"
+	},
+	{
+		"key": "alt+cmd+s",
+		"command": "workbench.action.toggleUnifiedSidebarFromKeyboard",
+		"when": "!isAuxiliaryWindowFocusedContext"
+	}
+]
