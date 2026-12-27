@@ -117,6 +117,12 @@ link() {
 
 link .config/ghostty/config
 link .config/ghostty/themes/OneHunter-Material
+if [ "$OS" = "Darwin" ]; then
+  # Keep Zed's prompt database and other local state outside the repo.
+  link .config/zed/themes/grok-build.json
+  link .config/zed/keymap.json
+  link .config/zed/settings.json
+fi
 link .zshenv
 link .zshrc
 link .config/starship/config.toml

@@ -19,7 +19,13 @@ dotfiles/
 │   ├── gwq/config.toml
 │   ├── karabiner/karabiner.json
 │   ├── mise/config.toml
-│   └── starship/config.toml
+│   ├── starship/config.toml
+│   └── zed/
+│       ├── settings.json
+│       ├── keymap.json
+│       └── themes/
+│           ├── grok-build.json
+│           └── OneHunter-LICENSE.txt
 ├── .github/workflows/ci.yml
 ├── .local/bin/copy-env-files
 ├── .zshenv
@@ -134,6 +140,14 @@ Its version is pinned and updated by Renovate, like the languages above.
 Renovate (`renovate.json`) opens PRs on Monday mornings for mise tools and GitHub Actions, with non-major updates grouped into one PR each.
 Non-major PRs are merged by Renovate once every CI check passes (`platformAutomerge` is off: this repo has no branch protection, and GitHub's native auto-merge could merge before CI finishes). Major updates are merged by hand.
 Vulnerability fixes skip the schedule and are merged once CI passes, whatever the update type: GitHub's Dependabot alerts cover GitHub Actions, and OSV covers the `npm:` tools in mise. Node.js, Python, pnpm, uv and Terraform are not in either database, so they get fixes through the weekly updates.
+
+## Zed on macOS
+
+`install.sh` links the settings, keymap and theme individually. Zed installs HTML and Material Icon Theme on startup. The dark theme adapts [One Hunter Material](.config/zed/themes/OneHunter-LICENSE.txt) by Railly Hugo, and the light theme uses colors from Grok Build Light.
+
+- Press ⌘B to toggle the right dock for files, Git, outline and agents. Use ⌘+ and ⌘− to resize the editor and UI together, or ⌘0 to reset both to 17 px.
+- Open a project and press ⌃⌘C for Claude or ⇧⌘X for Codex. Sign in locally as needed. Press ⌘Enter to send.
+- Changes to linked files appear in `git status`. Review them for secrets before committing. Credentials, prompt databases and conversation history stay local.
 
 ## Notes
 
