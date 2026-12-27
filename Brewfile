@@ -10,7 +10,7 @@ brew "tree"
 brew "git"
 brew "gh"
 brew "ghq"
-brew "d-kuro/tap/gwq", trusted: true
+cask "d-kuro/tap/gwq", trusted: true # upstream ships binaries for macOS and Linux
 
 # Code search / lint
 brew "ast-grep"
@@ -35,10 +35,10 @@ if OS.mac?
   brew "docker"
   brew "docker-compose" # needs "cliPluginsExtraDirs" in ~/.docker/config.json
 
-  # AWS CLI plugin for `aws ssm start-session` (a cask, so macOS only)
+  # AWS CLI plugin for `aws ssm start-session`
   cask "session-manager-plugin"
 
-  # GUI apps (casks are not available on Linux)
+  # macOS GUI apps
   # All apps update themselves, so `brew upgrade` skips them.
   cask "ghostty"
   cask "grok-build-app" # Cursor, renamed in Homebrew
