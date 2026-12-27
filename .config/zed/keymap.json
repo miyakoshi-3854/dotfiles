@@ -8,7 +8,7 @@
           "agent": "claude-acp"
         }
       ],
-      "cmd-shift-x": [
+      "ctrl-cmd-x": [
         "agent::NewExternalAgentThread",
         {
           "agent": "codex-acp"

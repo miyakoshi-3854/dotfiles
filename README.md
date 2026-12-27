@@ -158,7 +158,7 @@ The bundled CLI installs missing IDs from [extensions.txt](.config/grok-build/ex
 `install.sh` links the settings, keymap and theme individually. Zed installs HTML and Material Icon Theme on startup. The dark theme adapts [One Hunter Material](.config/zed/themes/OneHunter-LICENSE.txt) by Railly Hugo, and the light theme uses colors from Grok Build Light.
 
 - Press ⌘B to toggle the right dock for files, Git, outline and agents. Use ⌘+ and ⌘− to resize the editor and UI together, or ⌘0 to reset both to 17 px.
-- Open a project and press ⌃⌘C for Claude or ⇧⌘X for Codex. Sign in locally as needed. Press ⌘Enter to send.
+- Open a project and press ⌃⌘C for Claude or ⌃⌘X for Codex. Sign in locally as needed. Press ⌘Enter to send.
 - Changes to linked files appear in `git status`. Review them for secrets before committing. Credentials, prompt databases and conversation history stay local.
 
 ## Notes
