@@ -68,7 +68,8 @@
     "font_fallbacks": [
       "Lilex"
     ],
-    "cursor_shape": "bar"
+    "cursor_shape": "bar",
+    "minimum_contrast": 0
   },
   "agent": {
     "button": true,
@@ -143,6 +144,7 @@
     "file_icons": true,
     "git_status": true
   },
+  "colorize_brackets": true,
   "indent_guides": {
     "background_coloring": "indent_aware"
   },

@@ -106,8 +106,14 @@ link() {
   local dest="$HOME/${2:-$1}"
   mkdir -p "$(dirname "$dest")"
   if [ -e "$dest" ] && [ ! -L "$dest" ]; then
-    local backup
-    backup="$dest.bak.$(date +%Y%m%d%H%M%S)"
+    local backup backup_dir
+    backup_dir="$(dirname "$dest")"
+    # Zed loads every file in themes/, whatever its extension, so an old theme
+    # left there can override the linked one of the same name.
+    if [ "$(basename "$backup_dir")" = "themes" ]; then
+      backup_dir="$(dirname "$backup_dir")"
+    fi
+    backup="$backup_dir/$(basename "$dest").bak.$(date +%Y%m%d%H%M%S)"
     mv "$dest" "$backup"
     echo "backup: $backup"
   fi
