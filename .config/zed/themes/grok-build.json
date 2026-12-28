@@ -48,6 +48,8 @@
         "search.match_background": "#64B5F655",
         "scrollbar.thumb.background": "#454d54aa",
         "scrollbar.thumb.hover_background": "#F0629255",
+        "scrollbar.thumb.active_background": "#F06292aa",
+        "link_text.hover": "#F06292",
         "created": "#66dfc4",
         "modified": "#F7BC62",
         "deleted": "#EF5350",
@@ -69,7 +71,7 @@
         "terminal.ansi.bright_red": "#EF5350",
         "terminal.ansi.bright_white": "#E3E1E1",
         "terminal.ansi.bright_yellow": "#90CAF9",
-        "terminal.ansi.cyan": "#E1BEE7",
+        "terminal.ansi.cyan": "#C972D8",
         "terminal.ansi.green": "#66dfc4",
         "terminal.ansi.magenta": "#F06292",
         "terminal.ansi.red": "#EF5350",
@@ -83,10 +85,9 @@
           }
         ],
         "accents": [
-          "#ffff40",
-          "#7fff7f",
-          "#ff7fff",
-          "#4fecec"
+          "#FFD700",
+          "#DA70D6",
+          "#179FFF"
         ],
         "syntax": {
           "comment": {
@@ -120,7 +121,7 @@
             "color": "#4FC3F7"
           },
           "variable.special": {
-            "color": "#4FC3F7"
+            "color": "#E3E1E1"
           },
           "constant": {
             "color": "#64B5F6"
@@ -133,12 +134,31 @@
             "color": "#F06292",
             "font_weight": 700
           },
+          "keyword.directive": {
+            "color": "#9E9E9E"
+          },
           "type.builtin": {
-            "color": "#F06292",
-            "font_weight": 700
+            "color": "#F7BC62"
+          },
+          "type.class": {
+            "color": "#E3E1E1"
+          },
+          "type.class.definition": {
+            "color": "#F7BC62"
+          },
+          "type.class.builtin": {
+            "color": "#E3E1E1"
+          },
+          "type.class.inheritance": {
+            "color": "#E3E1E1"
           },
           "operator": {
-            "color": "#64B5F6"
+            "color": "#64B5F6",
+            "font_weight": 700
+          },
+          "keyword.operator": {
+            "color": "#64B5F6",
+            "font_weight": 700
           },
           "punctuation": {
             "color": "#F5F5F5"
@@ -148,6 +168,10 @@
           },
           "punctuation.delimiter": {
             "color": "#F5F5F5"
+          },
+          "punctuation.delimiter.jsx": {
+            "color": "#64B5F6",
+            "font_weight": 700
           },
           "type": {
             "color": "#F7BC62"
@@ -164,7 +188,15 @@
             "font_weight": 700
           },
           "function.builtin": {
-            "color": "#F7BC62"
+            "color": "#4FC3F7",
+            "font_weight": 700
+          },
+          "function.kwargs": {
+            "color": "#E3E1E1"
+          },
+          "type.class.call": {
+            "color": "#4FC3F7",
+            "font_weight": 700
           },
           "variable": {
             "color": "#E3E1E1"
@@ -173,10 +205,19 @@
             "color": "#E3E1E1"
           },
           "property": {
+            "color": "#E3E1E1"
+          },
+          "property.json_key": {
             "color": "#F06292"
           },
           "attribute": {
             "color": "#F7BC62"
+          },
+          "attribute.special": {
+            "color": "#E3E1E1"
+          },
+          "tag.component.jsx": {
+            "color": "#64B5F6"
           },
           "tag": {
             "color": "#F06292"
@@ -184,6 +225,27 @@
           "preproc": {
             "color": "#F06292",
             "font_weight": 700
+          },
+          "title.markup": {
+            "color": "#64B5F6"
+          },
+          "emphasis.markup": {
+            "color": "#F06292"
+          },
+          "emphasis.strong.markup": {
+            "color": "#F06292"
+          },
+          "link_text.markup": {
+            "color": "#66dfc4"
+          },
+          "link_uri.markup": {
+            "color": "#F06292"
+          },
+          "text.literal.markup": {
+            "color": "#F7BC62"
+          },
+          "punctuation.list_marker.markup": {
+            "color": "#F7BC62"
           }
         }
       }
