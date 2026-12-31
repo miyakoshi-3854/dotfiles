@@ -42,7 +42,6 @@ if OS.mac?
   # All apps update themselves, so `brew upgrade` skips them.
   cask "ghostty"
   cask "grok-build-app" # Cursor, renamed in Homebrew
-  cask "zed"
   tap "stablyai/orca", trusted: true
   cask "stablyai/orca/orca" # agent IDE; also puts the `orca` CLI on PATH
   cask "google-chrome"
