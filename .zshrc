@@ -94,7 +94,6 @@ alias wp="gwq prune"
 alias g="git"
 alias mr="mise run"
 alias c="cursor ."
-alias z="zed ."
 
 # dotfiles auto-update: once a day, pull what Renovate merged and install the
 # pinned mise tools, in the background. Only fast-forwards main when there are

@@ -23,13 +23,7 @@ dotfiles/
 │   ├── gwq/config.toml
 │   ├── karabiner/karabiner.json
 │   ├── mise/config.toml
-│   ├── starship/config.toml
-│   └── zed/
-│       ├── settings.json
-│       ├── keymap.json
-│       └── themes/
-│           ├── grok-build.json
-│           └── OneHunter-LICENSE.txt
+│   └── starship/config.toml
 ├── .github/workflows/ci.yml
 ├── .local/bin/copy-env-files
 ├── .zshenv
@@ -104,7 +98,6 @@ Installed as Homebrew casks. All apps update themselves, so `brew upgrade` skips
 |-----|-------------|
 | [Ghostty](https://ghostty.org) | Terminal emulator (One Hunter Material colors, matching Cursor's terminal) |
 | Grok Build | AI code editor (formerly Cursor) |
-| [Zed](https://zed.dev) | Code editor |
 | [Orca](https://orca.dev) | IDE for running AI coding agents in parallel across worktrees (also installs the `orca` CLI) |
 | [Google Chrome](https://www.google.com/chrome/) | Web browser |
 | [Zen](https://zen-browser.app) | Web browser |
@@ -152,14 +145,6 @@ Grok Build still uses `~/Library/Application Support/Cursor/User`. The macOS ins
 Edit the shared settings in this repo to carry changes to other machines. Keep machine-specific paths, credentials and profile data on each Mac.
 
 The bundled CLI installs missing IDs from [extensions.txt](.config/grok-build/extensions.txt). Existing extensions keep their versions. Sign in to Claude and Codex locally. To match this setup, disable Python Debugger (`ms-python.debugpy`) in the Extensions view on a new Mac.
-
-## Zed on macOS
-
-`install.sh` links the settings, keymap and theme individually. Zed installs HTML and Material Icon Theme on startup. The dark theme adapts [One Hunter Material](.config/zed/themes/OneHunter-LICENSE.txt) by Railly Hugo, and the light theme uses colors from Grok Build Light.
-
-- Press ⌘B to toggle the right dock for files, Git, outline and agents. Use ⌘+ and ⌘− to resize the editor and UI together, or ⌘0 to reset both to 17 px.
-- Open a project and press ⌃⌘C for Claude or ⌃⌘X for Codex. Sign in locally as needed. Press ⌘Enter to send.
-- Changes to linked files appear in `git status`. Review them for secrets before committing. Credentials, prompt databases and conversation history stay local.
 
 ## Notes
 
